@@ -96,7 +96,15 @@ a:hover{text-decoration:underline}
 .budget-input:focus{border-color:var(--primary)}
 .budget-bar{flex:2;height:8px;background:var(--border);border-radius:4px;overflow:hidden}
 .budget-bar-fill{height:100%;border-radius:4px;transition:.3s}
-.budget-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.budget-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+
+/* Expense log */
+.expense-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:6px}
+.expense-row .exp-date{font-size:11px;color:var(--textMuted);font-weight:600;min-width:70px}
+.expense-row .exp-desc{flex:1;font-size:13px;font-weight:600}
+.expense-row .exp-cat{font-size:11px;color:var(--primaryLight);font-weight:700;background:var(--primary)15;padding:2px 8px;border-radius:8px}
+.expense-row .exp-amount{font-size:14px;font-weight:800;color:var(--error);min-width:70px;text-align:right}
+.income-amount{color:var(--success) !important}
 
 /* Outreach */
 .outreach-table{width:100%;border-collapse:separate;border-spacing:0}
@@ -121,6 +129,8 @@ a:hover{text-decoration:underline}
 .btn-ghost:hover{background:var(--card);color:var(--text)}
 .btn-sm{padding:6px 12px;font-size:12px}
 .btn-danger{background:var(--error)20;color:var(--error)}
+.btn-success{background:var(--success);color:#fff}
+.btn-success:hover{background:#059669}
 
 /* Progress ring */
 .progress-ring{position:relative;width:120px;height:120px;margin:0 auto 12px}
@@ -137,11 +147,42 @@ a:hover{text-decoration:underline}
 .cl-text{flex:1;font-size:14px;font-weight:600}
 .cl-note{font-size:11px;color:var(--textMuted);font-weight:500}
 
+/* Launch checklist */
+.launch-phase{margin-bottom:24px}
+.launch-phase-header{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+.launch-phase-dot{width:14px;height:14px;border-radius:7px;flex-shrink:0}
+.launch-phase-title{font-size:16px;font-weight:800;flex:1}
+.launch-phase-count{font-size:12px;font-weight:700;color:var(--textMuted)}
+.launch-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:var(--radius);margin-bottom:4px;cursor:pointer;transition:.1s}
+.launch-item:hover{background:var(--card)}
+.launch-item input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:var(--success);cursor:pointer;flex-shrink:0}
+.launch-item.done .li-text{text-decoration:line-through;color:var(--textMuted)}
+.li-text{flex:1;font-size:14px;font-weight:600}
+.li-why{font-size:12px;color:var(--textMuted);font-weight:400;margin-top:2px}
+.li-num{font-size:11px;font-weight:800;color:var(--textMuted);min-width:24px;text-align:center;margin-top:2px}
+
 /* Add form */
-.add-row{display:flex;gap:8px;margin-bottom:16px}
-.add-input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;font-size:13px;color:var(--text);outline:none;font-family:inherit}
+.add-row{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.add-input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;font-size:13px;color:var(--text);outline:none;font-family:inherit;min-width:120px}
 .add-input:focus{border-color:var(--primary)}
 select.add-input{cursor:pointer;-webkit-appearance:none;appearance:none}
+
+/* Tabs */
+.tab-bar{display:flex;gap:4px;margin-bottom:20px;background:var(--surface);border-radius:var(--radius);padding:4px}
+.tab-btn{flex:1;padding:10px 16px;border:none;background:transparent;color:var(--textSec);font-size:13px;font-weight:700;cursor:pointer;border-radius:8px;transition:.15s}
+.tab-btn.active{background:var(--primary);color:#fff}
+.tab-btn:hover:not(.active){background:var(--card);color:var(--text)}
+
+/* Modal */
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radiusLg);padding:24px;max-width:500px;width:90%;max-height:80vh;overflow-y:auto}
+.modal-title{font-size:18px;font-weight:800;margin-bottom:16px}
+.modal-field{margin-bottom:12px}
+.modal-field label{display:block;font-size:12px;font-weight:700;color:var(--textMuted);margin-bottom:4px;letter-spacing:.5px}
+.modal-field input,.modal-field select,.modal-field textarea{width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--text);outline:none;font-family:inherit}
+.modal-field input:focus,.modal-field select:focus,.modal-field textarea:focus{border-color:var(--primary)}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
 
 /* Mobile */
 @media(max-width:768px){
@@ -151,7 +192,12 @@ select.add-input{cursor:pointer;-webkit-appearance:none;appearance:none}
   .countdown-box{padding:10px;min-width:60px}
   .countdown-box .num{font-size:24px}
   .card-grid{grid-template-columns:1fr}
-  .budget-summary{grid-template-columns:1fr}
+  .budget-summary{grid-template-columns:repeat(2,1fr)}
+  .budget-row{flex-wrap:wrap}
+  .budget-bar{flex-basis:100%;order:10}
+  .add-row{flex-direction:column}
+  .add-row .add-input{min-width:unset}
+  .tab-bar{flex-wrap:wrap}
 }
 
 /* Mobile nav toggle */
@@ -172,6 +218,60 @@ select.add-input{cursor:pointer;-webkit-appearance:none;appearance:none}
 </div>
 <div class="overlay" id="overlay" onclick="toggleMobileNav()"></div>
 
+<!-- Add Expense Modal -->
+<div class="modal-overlay" id="expense-modal">
+  <div class="modal">
+    <div class="modal-title">Log Expense</div>
+    <div class="modal-field">
+      <label>WHAT DID YOU SPEND ON?</label>
+      <input id="exp-desc" placeholder="e.g. TikTok ad campaign, Canva Pro subscription...">
+    </div>
+    <div class="modal-field">
+      <label>AMOUNT ($)</label>
+      <input id="exp-amount" type="number" step="0.01" placeholder="0.00">
+    </div>
+    <div class="modal-field">
+      <label>CATEGORY</label>
+      <select id="exp-category"></select>
+    </div>
+    <div class="modal-field">
+      <label>DATE</label>
+      <input id="exp-date" type="date">
+    </div>
+    <div class="modal-field">
+      <label>NOTES (optional)</label>
+      <input id="exp-notes" placeholder="Any extra details...">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeExpenseModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveExpense()">Log Expense</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Money Modal -->
+<div class="modal-overlay" id="money-modal">
+  <div class="modal">
+    <div class="modal-title">Add Money to Budget</div>
+    <div class="modal-field">
+      <label>AMOUNT ($)</label>
+      <input id="money-amount" type="number" step="0.01" placeholder="0.00">
+    </div>
+    <div class="modal-field">
+      <label>SOURCE</label>
+      <input id="money-source" placeholder="e.g. Savings, birthday money, side job...">
+    </div>
+    <div class="modal-field">
+      <label>DATE</label>
+      <input id="money-date" type="date">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeMoneyModal()">Cancel</button>
+      <button class="btn btn-success" onclick="saveMoney()">+ Add Money</button>
+    </div>
+  </div>
+</div>
+
 <div class="app">
   <!-- Sidebar -->
   <nav class="sidebar" id="sidebar">
@@ -182,9 +282,10 @@ select.add-input{cursor:pointer;-webkit-appearance:none;appearance:none}
     <div class="nav-label">Dashboard</div>
     <div class="nav-item active" onclick="showSection('overview',this)"><span class="nav-icon">&#127968;</span>Overview</div>
     <div class="nav-label">Planning</div>
+    <div class="nav-item" onclick="showSection('launch-checklist',this)"><span class="nav-icon">&#128640;</span>Launch Checklist</div>
     <div class="nav-item" onclick="showSection('tasks',this)"><span class="nav-icon">&#9745;</span>Task Checklist</div>
     <div class="nav-item" onclick="showSection('calendar',this)"><span class="nav-icon">&#128197;</span>Marketing Calendar</div>
-    <div class="nav-item" onclick="showSection('budget',this)"><span class="nav-icon">&#128176;</span>Budget Tracker</div>
+    <div class="nav-item" onclick="showSection('budget',this)"><span class="nav-icon">&#128176;</span>Budget & Expenses</div>
     <div class="nav-label">Launch Prep</div>
     <div class="nav-item" onclick="showSection('appstore',this)"><span class="nav-icon">&#127823;</span>App Store Checklist</div>
     <div class="nav-item" onclick="showSection('outreach',this)"><span class="nav-icon">&#128231;</span>Outreach Tracker</div>
@@ -195,10 +296,10 @@ select.add-input{cursor:pointer;-webkit-appearance:none;appearance:none}
   <!-- Main -->
   <main class="main">
 
-    <!-- ═══ OVERVIEW ═══ -->
+    <!-- OVERVIEW -->
     <div class="section active" id="sec-overview">
       <h1 class="section-title">Launch Overview</h1>
-      <p class="section-sub">Startly &mdash; Business app for teen entrepreneurs. Launching May 28, 2026.</p>
+      <p class="section-sub">Startly &mdash; Business app for teen entrepreneurs. Launching Summer 2026.</p>
 
       <!-- Countdown -->
       <div class="countdown-wrap">
@@ -219,8 +320,8 @@ select.add-input{cursor:pointer;-webkit-appearance:none;appearance:none}
       <!-- Stats -->
       <div class="card-grid" style="margin-bottom:24px">
         <div class="stat"><div class="val" style="color:var(--primary)" id="ov-tasks-done">0/0</div><div class="label">TASKS DONE</div></div>
-        <div class="stat"><div class="val" style="color:var(--success)" id="ov-budget-left">$500</div><div class="label">BUDGET LEFT</div></div>
-        <div class="stat"><div class="val" style="color:var(--warning)" id="ov-outreach">0</div><div class="label">OUTREACH CONTACTS</div></div>
+        <div class="stat"><div class="val" style="color:var(--success)" id="ov-budget-left">$0</div><div class="label">BUDGET LEFT</div></div>
+        <div class="stat"><div class="val" style="color:var(--warning)" id="ov-launch-pct">0%</div><div class="label">LAUNCH READY</div></div>
         <div class="stat"><div class="val" style="color:var(--info)" id="ov-appstore">0%</div><div class="label">APP STORE READY</div></div>
       </div>
 
@@ -251,19 +352,42 @@ select.add-input{cursor:pointer;-webkit-appearance:none;appearance:none}
         </div>
         <div class="card">
           <div class="card-title">Pricing</div>
-          <p style="font-size:14px;color:var(--textSec)"><strong>$6.99/month</strong> or <strong>$39.99/year</strong> (saves ~52%). Pricing is locked in and final.</p>
+          <p style="font-size:14px;color:var(--textSec)"><strong>$11.99/month</strong> or <strong>$70/year</strong> (save 51%). 15-day free trial included.</p>
         </div>
         <div class="card">
           <div class="card-title">Team</div>
-          <p style="font-size:14px;color:var(--textSec)"><strong>Solo founder</strong> &mdash; Lachlan Baird. 20+ hours/week dedicated to launch prep.</p>
+          <p style="font-size:14px;color:var(--textSec)"><strong>Solo founder</strong> &mdash; Lachlan Baird. Building Startly from scratch.</p>
         </div>
       </div>
     </div>
 
-    <!-- ═══ TASKS ═══ -->
+    <!-- LAUNCH CHECKLIST -->
+    <div class="section" id="sec-launch-checklist">
+      <h1 class="section-title">Launch Checklist</h1>
+      <p class="section-sub">Everything you need to do to launch by summer. Check items off as you complete them.</p>
+
+      <!-- Progress bar -->
+      <div class="card" style="margin-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-size:14px;font-weight:700">Launch Readiness</span>
+          <span style="font-size:14px;font-weight:800;color:var(--primary)" id="lc-pct">0%</span>
+        </div>
+        <div style="height:10px;background:var(--border);border-radius:5px;overflow:hidden">
+          <div style="height:100%;background:linear-gradient(90deg,var(--primary),var(--success));border-radius:5px;transition:.3s" id="lc-bar"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:8px">
+          <span style="font-size:12px;color:var(--textMuted)" id="lc-count">0/40 complete</span>
+          <span style="font-size:12px;color:var(--textMuted)" id="lc-est">~10 weeks to go</span>
+        </div>
+      </div>
+
+      <div id="launch-checklist-container"></div>
+    </div>
+
+    <!-- TASKS -->
     <div class="section" id="sec-tasks">
       <h1 class="section-title">Task Checklist</h1>
-      <p class="section-sub">All tasks organized by phase. Check them off as you go.</p>
+      <p class="section-sub">Custom tasks organized by phase. Check them off as you go.</p>
       <div class="add-row">
         <input class="add-input" id="new-task-text" placeholder="Add a custom task...">
         <select class="add-input" id="new-task-phase" style="max-width:160px">
@@ -286,47 +410,85 @@ select.add-input{cursor:pointer;-webkit-appearance:none;appearance:none}
       <div id="tasks-container"></div>
     </div>
 
-    <!-- ═══ CALENDAR ═══ -->
+    <!-- CALENDAR -->
     <div class="section" id="sec-calendar">
       <h1 class="section-title">Marketing Calendar</h1>
       <p class="section-sub">Plan your content week by week leading up to launch.</p>
       <div id="calendar-container"></div>
     </div>
 
-    <!-- ═══ BUDGET ═══ -->
+    <!-- BUDGET & EXPENSES -->
     <div class="section" id="sec-budget">
-      <h1 class="section-title">Budget Tracker</h1>
-      <p class="section-sub">$500+ total budget. Track spending across categories.</p>
+      <h1 class="section-title">Budget & Expenses</h1>
+      <p class="section-sub">Track your money in and out. Every dollar counts.</p>
+
+      <!-- Budget summary -->
       <div class="budget-summary">
-        <div class="stat"><div class="val" style="color:var(--success)" id="bg-total">$500</div><div class="label">TOTAL BUDGET</div></div>
-        <div class="stat"><div class="val" style="color:var(--warning)" id="bg-spent">$0</div><div class="label">SPENT</div></div>
-        <div class="stat"><div class="val" style="color:var(--primary)" id="bg-remaining">$500</div><div class="label">REMAINING</div></div>
+        <div class="stat"><div class="val" style="color:var(--success)" id="bg-total">$0</div><div class="label">TOTAL BUDGET</div></div>
+        <div class="stat"><div class="val" style="color:var(--error)" id="bg-spent">$0</div><div class="label">TOTAL SPENT</div></div>
+        <div class="stat"><div class="val" style="color:var(--primary)" id="bg-remaining">$0</div><div class="label">REMAINING</div></div>
+        <div class="stat"><div class="val" style="color:var(--warning)" id="bg-transactions">0</div><div class="label">TRANSACTIONS</div></div>
       </div>
-      <div class="card">
-        <div class="card-title">Total Budget</div>
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
-          <span style="font-size:14px;color:var(--textSec)">$</span>
-          <input class="budget-input" id="total-budget" value="500" onchange="saveBudget()" style="width:120px;font-size:18px;font-weight:800">
-        </div>
-        <div class="card-title" style="margin-top:12px">Spending by Category</div>
-        <div id="budget-rows"></div>
-        <div style="margin-top:12px">
-          <div class="add-row">
-            <input class="add-input" id="new-budget-cat" placeholder="New category name...">
-            <button class="btn btn-primary btn-sm" onclick="addBudgetCategory()">+ Add Category</button>
+
+      <!-- Action buttons -->
+      <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap">
+        <button class="btn btn-success" onclick="openMoneyModal()">+ Add Money</button>
+        <button class="btn btn-primary" onclick="openExpenseModal()">+ Log Expense</button>
+        <button class="btn btn-ghost" onclick="exportExpenses()">Export CSV</button>
+      </div>
+
+      <!-- Tab bar -->
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="showBudgetTab('categories',this)">Categories</button>
+        <button class="tab-btn" onclick="showBudgetTab('expenses',this)">Expense Log</button>
+        <button class="tab-btn" onclick="showBudgetTab('income',this)">Money In</button>
+      </div>
+
+      <!-- Categories tab -->
+      <div id="budget-tab-categories">
+        <div class="card">
+          <div class="card-title">Budget by Category</div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
+            <span style="font-size:14px;color:var(--textSec)">Total Budget: $</span>
+            <input class="budget-input" id="total-budget" value="0" onchange="saveBudgetTotal()" style="width:120px;font-size:18px;font-weight:800">
+            <span style="font-size:12px;color:var(--textMuted)">(edit to change your total budget)</span>
           </div>
+          <div id="budget-rows"></div>
+          <div style="margin-top:12px">
+            <div class="add-row">
+              <input class="add-input" id="new-budget-cat" placeholder="New category name...">
+              <input class="add-input" id="new-budget-alloc" type="number" placeholder="Allocated $" style="max-width:120px">
+              <button class="btn btn-primary btn-sm" onclick="addBudgetCategory()">+ Add Category</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expenses tab -->
+      <div id="budget-tab-expenses" style="display:none">
+        <div class="card">
+          <div class="card-title">Expense Log</div>
+          <div id="expense-list"></div>
+        </div>
+      </div>
+
+      <!-- Income tab -->
+      <div id="budget-tab-income" style="display:none">
+        <div class="card">
+          <div class="card-title">Money Added</div>
+          <div id="income-list"></div>
         </div>
       </div>
     </div>
 
-    <!-- ═══ APP STORE ═══ -->
+    <!-- APP STORE -->
     <div class="section" id="sec-appstore">
       <h1 class="section-title">App Store Checklist</h1>
       <p class="section-sub">Everything needed to submit to the App Store.</p>
       <div id="appstore-container"></div>
     </div>
 
-    <!-- ═══ OUTREACH ═══ -->
+    <!-- OUTREACH -->
     <div class="section" id="sec-outreach">
       <h1 class="section-title">Outreach Tracker</h1>
       <p class="section-sub">Track influencers, press, and partners you're reaching out to.</p>
@@ -347,7 +509,7 @@ select.add-input{cursor:pointer;-webkit-appearance:none;appearance:none}
       </div>
     </div>
 
-    <!-- ═══ NOTES ═══ -->
+    <!-- NOTES -->
     <div class="section" id="sec-notes">
       <h1 class="section-title">Notes & Ideas</h1>
       <p class="section-sub">Your scratchpad. Everything saves automatically.</p>
@@ -367,30 +529,87 @@ Some ideas to capture:
 </div>
 
 <script>
-// ═══ DATA ═══════════════════════════════════════════════════════════════════
+// DATA
 const LAUNCH_DATE = new Date('2026-05-28T00:00:00');
 const PROJECT_START = new Date('2026-03-20T00:00:00');
-const LS_KEY = 'startly_launch_hq_v1';
+const LS_KEY = 'startly_launch_hq_v2';
+
+// Launch checklist — the master list
+const LAUNCH_CHECKLIST = [
+  // CRITICAL — This Week
+  { id:'lc1',  phase:'critical', text:'Rotate ALL API keys (OpenAI, Anthropic, Stripe, JWT, DB password)', why:'Keys are exposed in source code — anyone with access can drain your accounts', done:false },
+  { id:'lc2',  phase:'critical', text:'Add .env to .gitignore and remove from git history', why:'Prevents credentials from being pushed to GitHub', done:false },
+  { id:'lc3',  phase:'critical', text:'Fix CORS — backend currently accepts ALL origins', why:'Any website can make requests to your API pretending to be your app', done:false },
+  { id:'lc4',  phase:'critical', text:'Finish migrating AI to Anthropic (services/ai.js + services/openai.js)', why:'You\'re paying for TWO AI providers and the OpenAI key is exposed in the app bundle', done:false },
+  { id:'lc5',  phase:'critical', text:'Set a real admin password in .env', why:'Currently says "replace_with_a_strong_admin_password"', done:false },
+
+  // App Store Required — Weeks 2-4
+  { id:'lc6',  phase:'appstore', text:'Create Apple Developer Account ($99/year)', why:'Required to submit to App Store', done:false },
+  { id:'lc7',  phase:'appstore', text:'Set up EAS Build — add project ID + Apple credentials', why:'Can\'t build the iOS app without this', done:false },
+  { id:'lc8',  phase:'appstore', text:'Configure Google OAuth — replace placeholder client IDs', why:'Google Sign-In won\'t work without real credentials', done:false },
+  { id:'lc9',  phase:'appstore', text:'Set up RevenueCat (or finish Stripe-only flow)', why:'Apple requires in-app purchase for subscriptions', done:false },
+  { id:'lc10', phase:'appstore', text:'Write a real Privacy Policy', why:'Apple requires this — privacy.jsx is currently empty', done:false },
+  { id:'lc11', phase:'appstore', text:'Write real Terms of Service', why:'Apple requires this — terms.jsx is currently empty', done:false },
+  { id:'lc12', phase:'appstore', text:'Add Stripe webhook handler to backend', why:'Subscriptions won\'t auto-update when payments succeed/fail/cancel', done:false },
+  { id:'lc13', phase:'appstore', text:'Test on a real iPhone via TestFlight', why:'Expo Go != production — need a real build to find real bugs', done:false },
+  { id:'lc14', phase:'appstore', text:'Create App Store screenshots (6.7" + 6.1" minimum)', why:'Required for App Store listing', done:false },
+  { id:'lc15', phase:'appstore', text:'Write App Store description, keywords, and subtitle', why:'Required for listing', done:false },
+  { id:'lc16', phase:'appstore', text:'Design app icon at 1024x1024 (no transparency, no rounded corners)', why:'Required for submission', done:false },
+  { id:'lc17', phase:'appstore', text:'Add age rating questionnaire answers', why:'Your app targets teens — Apple cares about this', done:false },
+  { id:'lc18', phase:'appstore', text:'Set up App Store Connect — create listing, add bundle ID', why:'Where you submit the app', done:false },
+
+  // Quality — Weeks 3-6
+  { id:'lc19', phase:'quality', text:'Add crash reporting (Sentry or Crashlytics)', why:'Without this you won\'t know when users hit errors', done:false },
+  { id:'lc20', phase:'quality', text:'Add basic analytics (Mixpanel, PostHog, or Firebase)', why:'You need to know: signups, onboarding completion, subscription rate, churn', done:false },
+  { id:'lc21', phase:'quality', text:'Add error boundaries in React Native', why:'Prevents white screen crashes — shows a friendly error instead', done:false },
+  { id:'lc22', phase:'quality', text:'Add retry logic for failed API calls', why:'Mobile networks are flaky — users will get random errors without this', done:false },
+  { id:'lc23', phase:'quality', text:'Test full payment flow end-to-end', why:'Sign up -> trial -> paywall -> pay -> subscription active -> access granted', done:false },
+  { id:'lc24', phase:'quality', text:'Test trial expiry flow (15 days)', why:'Trial expires -> app locks -> paywall shown -> user pays -> app unlocks', done:false },
+  { id:'lc25', phase:'quality', text:'Test all dev codes (LachTesters1, LB2020, LB2025)', why:'Make sure your testers can still get in', done:false },
+  { id:'lc26', phase:'quality', text:'Verify rate limiting works at scale', why:'In-memory rate limiter resets on server restart — consider Redis', done:false },
+  { id:'lc27', phase:'quality', text:'Set up database backups', why:'Verify Railway backups are enabled — one bad query could wipe user data', done:false },
+
+  // Nice to Have — Weeks 5-8
+  { id:'lc28', phase:'nice', text:'Add onboarding tutorial/tooltips', why:'First-time users need guidance on what to do', done:false },
+  { id:'lc29', phase:'nice', text:'Add push notifications (Expo Notifications)', why:'Remind users to come back + notify about skipped onboarding questions', done:false },
+  { id:'lc30', phase:'nice', text:'Create a landing page / marketing website', why:'For App Store link + SEO + social sharing', done:false },
+  { id:'lc31', phase:'nice', text:'Set up email system (welcome, trial ending, etc.)', why:'Reduces churn, especially around 15-day trial expiry', done:false },
+  { id:'lc32', phase:'nice', text:'Add loading skeletons/animations', why:'Makes the app feel polished and fast', done:false },
+  { id:'lc33', phase:'nice', text:'Write basic automated tests', why:'At minimum: auth flow, subscription validation, rate limiter', done:false },
+  { id:'lc34', phase:'nice', text:'Create a demo video for App Store preview', why:'Boosts downloads significantly', done:false },
+  { id:'lc35', phase:'nice', text:'Set up social media (TikTok, Instagram) for Startly', why:'Your target audience lives there', done:false },
+
+  // Submission Day
+  { id:'lc36', phase:'submit', text:'Build production .ipa via eas build --platform ios --profile production', why:'The actual app binary for the App Store', done:false },
+  { id:'lc37', phase:'submit', text:'Submit to App Store Connect via eas submit', why:'Upload the build to Apple', done:false },
+  { id:'lc38', phase:'submit', text:'Fill out App Review questionnaire (demo account for reviewer)', why:'Apple needs a test account to review your app', done:false },
+  { id:'lc39', phase:'submit', text:'Submit for App Review', why:'Takes 1-3 days usually', done:false },
+  { id:'lc40', phase:'submit', text:'Handle any App Review rejections', why:'Common first time — usually privacy or payment related', done:false },
+];
+
+const LAUNCH_PHASES = {
+  critical: { label: 'CRITICAL — Do This Week', color: 'var(--error)', dot: '#ef4444' },
+  appstore: { label: 'REQUIRED FOR APP STORE — Weeks 2-4', color: 'var(--warning)', dot: '#f59e0b' },
+  quality:  { label: 'LAUNCH QUALITY — Weeks 3-6', color: 'var(--info)', dot: '#3b82f6' },
+  nice:     { label: 'NICE TO HAVE — Weeks 5-8', color: 'var(--success)', dot: '#10b981' },
+  submit:   { label: 'APP STORE SUBMISSION DAY', color: 'var(--primaryLight)', dot: '#818cf8' },
+};
 
 const DEFAULT_TASKS = [
-  // This Week
   { id:'t1', text:'Create Startly logo & brand kit', phase:'now', priority:'critical', done:false },
   { id:'t2', text:'Define brand colors, typography, and visual style', phase:'now', priority:'critical', done:false },
   { id:'t3', text:'Finalize app icon design (1024x1024)', phase:'now', priority:'high', done:false },
-  // Week 1-2
   { id:'t4', text:'Enroll in Apple Developer Program ($99/yr)', phase:'wk1-2', priority:'critical', done:false },
   { id:'t5', text:'Secure @startly handle on TikTok', phase:'wk1-2', priority:'high', done:false },
   { id:'t6', text:'Secure @startly handle on Instagram', phase:'wk1-2', priority:'high', done:false },
   { id:'t7', text:'Create Startly YouTube channel', phase:'wk1-2', priority:'high', done:false },
   { id:'t8', text:'Set up RevenueCat for subscriptions', phase:'wk1-2', priority:'high', done:false },
   { id:'t9', text:'Research 10 teen entrepreneur influencers', phase:'wk1-2', priority:'medium', done:false },
-  // Week 2-3
   { id:'t10', text:'Build landing page / website', phase:'wk2-3', priority:'critical', done:false },
   { id:'t11', text:'Set up TestFlight beta testing', phase:'wk2-3', priority:'high', done:false },
   { id:'t12', text:'Invite 10-20 beta testers via TestFlight', phase:'wk2-3', priority:'high', done:false },
   { id:'t13', text:'Add email signup to landing page', phase:'wk2-3', priority:'medium', done:false },
   { id:'t14', text:'Create App Store Connect listing (draft)', phase:'wk2-3', priority:'medium', done:false },
-  // Week 3-5
   { id:'t15', text:'Plan TikTok/Reels content calendar (10+ videos)', phase:'wk3-5', priority:'medium', done:false },
   { id:'t16', text:'Film & post first 3 TikTok videos', phase:'wk3-5', priority:'high', done:false },
   { id:'t17', text:'Set up Meta/TikTok ad account', phase:'wk3-5', priority:'medium', done:false },
@@ -400,19 +619,16 @@ const DEFAULT_TASKS = [
   { id:'t21', text:'Take App Store screenshots (6.7" & 6.5")', phase:'wk3-5', priority:'medium', done:false },
   { id:'t22', text:'Write App Store description & keywords', phase:'wk3-5', priority:'medium', done:false },
   { id:'t23', text:'Record App Store preview video (30s)', phase:'wk3-5', priority:'low', done:false },
-  // Week 6-7
   { id:'t24', text:'Submit app to App Store review', phase:'wk6-7', priority:'critical', done:false },
   { id:'t25', text:'Launch paid ads (test with $50)', phase:'wk6-7', priority:'high', done:false },
   { id:'t26', text:'Post daily on TikTok & Instagram', phase:'wk6-7', priority:'high', done:false },
   { id:'t27', text:'Prepare launch day social media posts', phase:'wk6-7', priority:'medium', done:false },
   { id:'t28', text:'Set up App Store pre-order (if approved)', phase:'wk6-7', priority:'low', done:false },
-  // Launch Day
   { id:'t29', text:'Publish app on App Store', phase:'launch', priority:'critical', done:false },
   { id:'t30', text:'Post launch announcement on all socials', phase:'launch', priority:'critical', done:false },
   { id:'t31', text:'Send launch email to waitlist', phase:'launch', priority:'high', done:false },
   { id:'t32', text:'Message all beta testers to leave reviews', phase:'launch', priority:'high', done:false },
   { id:'t33', text:'Boost top-performing ad with remaining budget', phase:'launch', priority:'medium', done:false },
-  // Post-Launch
   { id:'t34', text:'Monitor App Store reviews & respond', phase:'post', priority:'high', done:false },
   { id:'t35', text:'Track Day 1/3/7 download & revenue metrics', phase:'post', priority:'high', done:false },
   { id:'t36', text:'Fix any critical bugs from user feedback', phase:'post', priority:'critical', done:false },
@@ -424,11 +640,12 @@ const DEFAULT_TASKS = [
 const DEFAULT_BUDGET = {
   total: 500,
   categories: [
-    { name: 'Paid Ads (TikTok/Meta)', allocated: 200, spent: 0 },
-    { name: 'Content Creation', allocated: 200, spent: 0 },
-    { name: 'Tools & Services', allocated: 100, spent: 0 },
     { name: 'Apple Developer Fee', allocated: 99, spent: 0 },
-    { name: 'Logo & Design', allocated: 0, spent: 0 },
+    { name: 'Paid Ads (TikTok/Meta)', allocated: 200, spent: 0 },
+    { name: 'Content Creation', allocated: 100, spent: 0 },
+    { name: 'Tools & Services', allocated: 50, spent: 0 },
+    { name: 'Logo & Design', allocated: 50, spent: 0 },
+    { name: 'API Costs (Anthropic)', allocated: 0, spent: 0 },
   ]
 };
 
@@ -447,11 +664,11 @@ const DEFAULT_APPSTORE = [
   { id:'as12', text:'Privacy policy URL added', note:'Required for all apps', done:false },
   { id:'as13', text:'Support URL added', note:'Can be landing page', done:false },
   { id:'as14', text:'Age rating questionnaire completed', note:'Likely 4+', done:false },
-  { id:'as15', text:'In-app purchases configured', note:'$6.99/mo, $39.99/yr via RevenueCat', done:false },
+  { id:'as15', text:'In-app purchases configured', note:'$11.99/mo, $70/yr via RevenueCat/Stripe', done:false },
   { id:'as16', text:'Build uploaded via Xcode / EAS', note:'Archive and upload', done:false },
   { id:'as17', text:'TestFlight build tested', note:'At least 1 external test group', done:false },
   { id:'as18', text:'App Review submitted', note:'Allow 1-2 weeks', done:false },
-  { id:'as19', text:'Release date set to May 28', note:'Manual release recommended', done:false },
+  { id:'as19', text:'Release date set', note:'Manual release recommended', done:false },
 ];
 
 const PHASE_LABELS = {
@@ -465,7 +682,7 @@ const PHASE_LABELS = {
 };
 
 const MILESTONES = [
-  { date: 'Mar 20-27', label: 'Brand kit + logo', phase: 'now' },
+  { date: 'Mar 20-27', label: 'Security fixes + brand kit', phase: 'now' },
   { date: 'Mar 27 - Apr 10', label: 'Apple Dev account + social handles', phase: 'wk1-2' },
   { date: 'Apr 10-24', label: 'Landing page live + TestFlight', phase: 'wk2-3' },
   { date: 'Apr 24 - May 15', label: 'Content production + ad setup', phase: 'wk3-5' },
@@ -474,67 +691,85 @@ const MILESTONES = [
 ];
 
 const DEFAULT_CALENDAR = [
-  { week:1, title:'Week 1 — Brand Foundation', dates:'Mar 23-29', items:[
+  { week:1, title:'Week 1 - Brand Foundation', dates:'Mar 23-29', items:[
     {day:'Mon',content:'Research competitor apps & positioning',type:''},
     {day:'Wed',content:'Finalize logo & brand colors',type:''},
     {day:'Fri',content:'Set up social accounts (TikTok, IG, YT)',type:''},
   ]},
-  { week:2, title:'Week 2 — Presence Setup', dates:'Mar 30 - Apr 5', items:[
+  { week:2, title:'Week 2 - Presence Setup', dates:'Mar 30 - Apr 5', items:[
     {day:'Mon',content:'Post "coming soon" teaser on TikTok',type:''},
     {day:'Wed',content:'Post "building in public" behind-the-scenes',type:''},
     {day:'Fri',content:'Instagram carousel: "What is Startly?"',type:''},
   ]},
-  { week:3, title:'Week 3 — Landing Page & Beta', dates:'Apr 6-12', items:[
-    {day:'Mon',content:'Landing page goes live — share everywhere',type:'milestone'},
+  { week:3, title:'Week 3 - Landing Page & Beta', dates:'Apr 6-12', items:[
+    {day:'Mon',content:'Landing page goes live - share everywhere',type:'milestone'},
     {day:'Wed',content:'TikTok: "I built an app at [age]"',type:''},
     {day:'Fri',content:'TestFlight beta invites go out',type:'milestone'},
   ]},
-  { week:4, title:'Week 4 — Content Ramp', dates:'Apr 13-19', items:[
+  { week:4, title:'Week 4 - Content Ramp', dates:'Apr 13-19', items:[
     {day:'Mon',content:'TikTok: "5 business ideas for teens"',type:''},
     {day:'Tue',content:'IG Reel: App walkthrough demo',type:''},
     {day:'Thu',content:'TikTok: "How I built Startly"',type:''},
     {day:'Sat',content:'DM 5 influencers with pitch',type:''},
   ]},
-  { week:5, title:'Week 5 — Ads & Outreach', dates:'Apr 20-26', items:[
+  { week:5, title:'Week 5 - Ads & Outreach', dates:'Apr 20-26', items:[
     {day:'Mon',content:'Launch first TikTok ad ($20 test)',type:'ad'},
     {day:'Wed',content:'TikTok: "Teen entrepreneur day in my life"',type:''},
     {day:'Fri',content:'Instagram Reel: Beta tester reactions',type:''},
   ]},
-  { week:6, title:'Week 6 — Pre-Launch Push', dates:'Apr 27 - May 3', items:[
+  { week:6, title:'Week 6 - Pre-Launch Push', dates:'Apr 27 - May 3', items:[
     {day:'Mon',content:'Launch Meta/IG ad ($30 test)',type:'ad'},
     {day:'Wed',content:'TikTok: "Counting down to launch"',type:''},
     {day:'Fri',content:'Post App Store screenshots preview',type:''},
   ]},
-  { week:7, title:'Week 7 — Build Hype', dates:'May 4-10', items:[
+  { week:7, title:'Week 7 - Build Hype', dates:'May 4-10', items:[
     {day:'Mon',content:'Daily TikTok countdown starts',type:''},
     {day:'Wed',content:'IG Stories: Poll "What feature are you most excited for?"',type:''},
     {day:'Fri',content:'Scale winning ad to $50',type:'ad'},
   ]},
-  { week:8, title:'Week 8 — Final Prep', dates:'May 11-17', items:[
+  { week:8, title:'Week 8 - Final Prep', dates:'May 11-17', items:[
     {day:'Mon',content:'Submit app to App Store review',type:'milestone'},
     {day:'Wed',content:'Prepare launch day posts (all platforms)',type:''},
     {day:'Fri',content:'Email waitlist: "Launching in 11 days"',type:''},
   ]},
-  { week:9, title:'Week 9 — Launch Week', dates:'May 18-24', items:[
+  { week:9, title:'Week 9 - Launch Week', dates:'May 18-24', items:[
     {day:'Mon',content:'TikTok: "5 days until Startly launches"',type:''},
     {day:'Wed',content:'IG: Countdown sticker story',type:''},
     {day:'Fri',content:'Final pre-launch TikTok: "Tomorrow."',type:''},
   ]},
-  { week:10, title:'Week 10 — LAUNCH', dates:'May 25-31', items:[
-    {day:'Thu 28',content:'LAUNCH DAY — Post everywhere',type:'milestone'},
+  { week:10, title:'Week 10 - LAUNCH', dates:'May 25-31', items:[
+    {day:'Thu 28',content:'LAUNCH DAY - Post everywhere',type:'milestone'},
     {day:'Thu 28',content:'Boost best ad with remaining budget',type:'ad'},
     {day:'Fri 29',content:'Ask beta testers to leave App Store reviews',type:''},
     {day:'Sat 30',content:'Post Day 2 metrics celebration',type:''},
   ]},
 ];
 
-// ═══ STATE ══════════════════════════════════════════════════════════════════
+// STATE
 let state = loadState();
 
 function loadState() {
   try {
     const raw = localStorage.getItem(LS_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      // Ensure new fields exist for existing users
+      if (!parsed.launchChecklist) parsed.launchChecklist = LAUNCH_CHECKLIST.map(t => ({...t}));
+      if (!parsed.expenses) parsed.expenses = [];
+      if (!parsed.income) parsed.income = [];
+      return parsed;
+    }
+  } catch(e) {}
+  // Also try migrating from v1
+  try {
+    const v1 = localStorage.getItem('startly_launch_hq_v1');
+    if (v1) {
+      const old = JSON.parse(v1);
+      old.launchChecklist = LAUNCH_CHECKLIST.map(t => ({...t}));
+      old.expenses = [];
+      old.income = [];
+      return old;
+    }
   } catch(e) {}
   return {
     tasks: DEFAULT_TASKS.map(t => ({...t})),
@@ -543,12 +778,15 @@ function loadState() {
     outreach: [],
     notes: '',
     calendar: JSON.parse(JSON.stringify(DEFAULT_CALENDAR)),
+    launchChecklist: LAUNCH_CHECKLIST.map(t => ({...t})),
+    expenses: [],
+    income: [],
   };
 }
 
 function save() { localStorage.setItem(LS_KEY, JSON.stringify(state)); }
 
-// ═══ NAVIGATION ═════════════════════════════════════════════════════════════
+// NAVIGATION
 function showSection(id, el) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.getElementById('sec-'+id).classList.add('active');
@@ -563,7 +801,7 @@ function toggleMobileNav() {
   document.getElementById('overlay').classList.toggle('show');
 }
 
-// ═══ COUNTDOWN ══════════════════════════════════════════════════════════════
+// COUNTDOWN
 function updateCountdown() {
   const now = new Date();
   const diff = LAUNCH_DATE - now;
@@ -587,20 +825,26 @@ function updateCountdown() {
   const elapsed = now - PROJECT_START;
   const pct = Math.min(Math.max(Math.round((elapsed / totalSpan) * 100), 0), 100);
   document.getElementById('cd-bar').style.width = pct + '%';
-  document.getElementById('cd-pct').textContent = `${pct}% of timeline elapsed — ${d} days remaining`;
+  document.getElementById('cd-pct').textContent = `${pct}% of timeline elapsed - ${d} days remaining`;
 }
 setInterval(updateCountdown, 1000);
 updateCountdown();
 
-// ═══ OVERVIEW ═══════════════════════════════════════════════════════════════
+// OVERVIEW
 function updateOverview() {
   const totalTasks = state.tasks.length + state.appstore.length;
   const doneTasks = state.tasks.filter(t=>t.done).length + state.appstore.filter(a=>a.done).length;
   document.getElementById('ov-tasks-done').textContent = `${doneTasks}/${totalTasks}`;
 
-  const spent = state.budget.categories.reduce((s,c) => s + c.spent, 0);
-  document.getElementById('ov-budget-left').textContent = `$${state.budget.total - spent}`;
-  document.getElementById('ov-outreach').textContent = state.outreach.length;
+  const spent = state.expenses.reduce((s,e) => s + e.amount, 0);
+  const totalIncome = state.income.reduce((s,i) => s + i.amount, 0);
+  const budgetTotal = state.budget.total + totalIncome;
+  document.getElementById('ov-budget-left').textContent = `$${(budgetTotal - spent).toFixed(0)}`;
+
+  const lcDone = state.launchChecklist.filter(l=>l.done).length;
+  const lcTotal = state.launchChecklist.length;
+  const lcPct = lcTotal > 0 ? Math.round((lcDone/lcTotal)*100) : 0;
+  document.getElementById('ov-launch-pct').textContent = lcPct + '%';
 
   const asPct = state.appstore.length > 0 ? Math.round((state.appstore.filter(a=>a.done).length / state.appstore.length) * 100) : 0;
   document.getElementById('ov-appstore').textContent = asPct + '%';
@@ -624,7 +868,54 @@ function updateOverview() {
   }).join('');
 }
 
-// ═══ TASKS ═══════════════════════════════════════════════════════════════════
+// LAUNCH CHECKLIST
+function renderLaunchChecklist() {
+  const container = document.getElementById('launch-checklist-container');
+  const phases = ['critical','appstore','quality','nice','submit'];
+
+  const totalDone = state.launchChecklist.filter(l=>l.done).length;
+  const total = state.launchChecklist.length;
+  const pct = total > 0 ? Math.round((totalDone/total)*100) : 0;
+  document.getElementById('lc-pct').textContent = pct + '%';
+  document.getElementById('lc-bar').style.width = pct + '%';
+  document.getElementById('lc-count').textContent = `${totalDone}/${total} complete`;
+
+  // Estimate weeks remaining
+  const remaining = total - totalDone;
+  const weeksEst = Math.max(1, Math.ceil(remaining / 5));
+  document.getElementById('lc-est').textContent = remaining === 0 ? 'Ready to launch!' : `~${weeksEst} weeks of work`;
+
+  container.innerHTML = phases.map(phase => {
+    const items = state.launchChecklist.filter(l => l.phase === phase);
+    if (items.length === 0) return '';
+    const phaseInfo = LAUNCH_PHASES[phase];
+    const phaseDone = items.filter(l=>l.done).length;
+    return `<div class="launch-phase">
+      <div class="launch-phase-header">
+        <div class="launch-phase-dot" style="background:${phaseInfo.dot}"></div>
+        <div class="launch-phase-title" style="color:${phaseInfo.color}">${phaseInfo.label}</div>
+        <div class="launch-phase-count">${phaseDone}/${items.length}</div>
+      </div>
+      ${items.map((item, idx) => {
+        const globalIdx = state.launchChecklist.indexOf(item);
+        return `<div class="launch-item ${item.done?'done':''}" onclick="toggleLaunchItem(${globalIdx})">
+          <input type="checkbox" ${item.done?'checked':''} onclick="event.stopPropagation();toggleLaunchItem(${globalIdx})">
+          <div>
+            <div class="li-text">${item.text}</div>
+            <div class="li-why">${item.why}</div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }).join('');
+}
+
+function toggleLaunchItem(idx) {
+  state.launchChecklist[idx].done = !state.launchChecklist[idx].done;
+  save(); renderLaunchChecklist(); updateOverview();
+}
+
+// TASKS
 function renderTasks() {
   const container = document.getElementById('tasks-container');
   const phases = ['now','wk1-2','wk2-3','wk3-5','wk6-7','launch','post'];
@@ -672,7 +963,7 @@ function addTask() {
   save(); renderTasks(); updateOverview();
 }
 
-// ═══ CALENDAR ════════════════════════════════════════════════════════════════
+// CALENDAR
 function renderCalendar() {
   const container = document.getElementById('calendar-container');
   container.innerHTML = state.calendar.map((week, wi) => `
@@ -706,17 +997,28 @@ function addCalItem(wi) {
   save(); renderCalendar();
 }
 
-// ═══ BUDGET ══════════════════════════════════════════════════════════════════
+// BUDGET & EXPENSES
+function showBudgetTab(tab, btn) {
+  ['categories','expenses','income'].forEach(t => {
+    document.getElementById('budget-tab-'+t).style.display = t === tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
 function renderBudget() {
   const totalBudget = state.budget.total;
   const rows = document.getElementById('budget-rows');
   rows.innerHTML = state.budget.categories.map((c, i) => {
-    const pct = totalBudget > 0 ? Math.min((c.spent / totalBudget) * 100, 100) : 0;
-    const color = c.spent > c.allocated && c.allocated > 0 ? 'var(--error)' : 'var(--primary)';
+    // Calculate spent from expenses in this category
+    const catSpent = state.expenses.filter(e => e.category === c.name).reduce((s,e) => s + e.amount, 0);
+    c.spent = catSpent; // sync
+    const pct = c.allocated > 0 ? Math.min((catSpent / c.allocated) * 100, 100) : (catSpent > 0 ? 100 : 0);
+    const color = catSpent > c.allocated && c.allocated > 0 ? 'var(--error)' : 'var(--primary)';
     return `<div class="budget-row">
       <div class="budget-cat">${c.name}</div>
-      <div style="text-align:center"><div style="font-size:10px;color:var(--textMuted);margin-bottom:2px">ALLOCATED</div><input class="budget-input" value="${c.allocated}" onchange="updateBudget(${i},'allocated',this.value)"></div>
-      <div style="text-align:center"><div style="font-size:10px;color:var(--textMuted);margin-bottom:2px">SPENT</div><input class="budget-input" value="${c.spent}" onchange="updateBudget(${i},'spent',this.value)"></div>
+      <div style="text-align:center"><div style="font-size:10px;color:var(--textMuted);margin-bottom:2px">ALLOCATED</div><input class="budget-input" value="${c.allocated}" onchange="updateBudgetAlloc(${i},this.value)"></div>
+      <div style="text-align:center"><div style="font-size:10px;color:var(--textMuted);margin-bottom:2px">SPENT</div><div style="font-size:14px;font-weight:800;color:${catSpent > 0 ? 'var(--error)' : 'var(--textMuted)'};padding:8px">$${catSpent.toFixed(2)}</div></div>
       <div class="budget-bar"><div class="budget-bar-fill" style="width:${pct}%;background:${color}"></div></div>
       <button class="btn btn-danger btn-sm" onclick="deleteBudgetCat(${i})" style="padding:4px 8px;font-size:10px">X</button>
     </div>`;
@@ -724,22 +1026,26 @@ function renderBudget() {
   updateBudgetSummary();
 }
 
-function updateBudget(i, field, val) {
-  state.budget.categories[i][field] = Number(val) || 0;
+function updateBudgetAlloc(i, val) {
+  state.budget.categories[i].allocated = Number(val) || 0;
   save(); renderBudget();
 }
 
 function updateBudgetSummary() {
-  const total = state.budget.total;
-  const spent = state.budget.categories.reduce((s,c) => s + c.spent, 0);
-  document.getElementById('bg-total').textContent = '$' + total;
-  document.getElementById('bg-spent').textContent = '$' + spent;
-  document.getElementById('bg-remaining').textContent = '$' + (total - spent);
-  document.getElementById('bg-remaining').style.color = (total - spent) >= 0 ? 'var(--primary)' : 'var(--error)';
-  document.getElementById('total-budget').value = total;
+  const totalIncome = state.income.reduce((s,i) => s + i.amount, 0);
+  const totalSpent = state.expenses.reduce((s,e) => s + e.amount, 0);
+  const budgetTotal = state.budget.total + totalIncome;
+  const remaining = budgetTotal - totalSpent;
+
+  document.getElementById('bg-total').textContent = '$' + budgetTotal.toFixed(0);
+  document.getElementById('bg-spent').textContent = '$' + totalSpent.toFixed(2);
+  document.getElementById('bg-remaining').textContent = '$' + remaining.toFixed(2);
+  document.getElementById('bg-remaining').style.color = remaining >= 0 ? 'var(--primary)' : 'var(--error)';
+  document.getElementById('bg-transactions').textContent = state.expenses.length + state.income.length;
+  document.getElementById('total-budget').value = state.budget.total;
 }
 
-function saveBudget() {
+function saveBudgetTotal() {
   state.budget.total = Number(document.getElementById('total-budget').value) || 0;
   save(); renderBudget();
 }
@@ -747,8 +1053,10 @@ function saveBudget() {
 function addBudgetCategory() {
   const name = document.getElementById('new-budget-cat').value.trim();
   if (!name) return;
-  state.budget.categories.push({ name, allocated: 0, spent: 0 });
+  const alloc = Number(document.getElementById('new-budget-alloc').value) || 0;
+  state.budget.categories.push({ name, allocated: alloc, spent: 0 });
   document.getElementById('new-budget-cat').value = '';
+  document.getElementById('new-budget-alloc').value = '';
   save(); renderBudget();
 }
 
@@ -757,7 +1065,167 @@ function deleteBudgetCat(i) {
   save(); renderBudget();
 }
 
-// ═══ APP STORE ═══════════════════════════════════════════════════════════════
+// EXPENSE MODAL
+function openExpenseModal() {
+  const catSelect = document.getElementById('exp-category');
+  catSelect.innerHTML = state.budget.categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('') + '<option value="Other">Other</option>';
+  document.getElementById('exp-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('exp-desc').value = '';
+  document.getElementById('exp-amount').value = '';
+  document.getElementById('exp-notes').value = '';
+  document.getElementById('expense-modal').classList.add('show');
+}
+
+function closeExpenseModal() {
+  document.getElementById('expense-modal').classList.remove('show');
+}
+
+function saveExpense() {
+  const desc = document.getElementById('exp-desc').value.trim();
+  const amount = Number(document.getElementById('exp-amount').value);
+  const category = document.getElementById('exp-category').value;
+  const date = document.getElementById('exp-date').value;
+  const notes = document.getElementById('exp-notes').value.trim();
+
+  if (!desc || !amount || amount <= 0) {
+    alert('Please fill in description and amount');
+    return;
+  }
+
+  state.expenses.push({
+    id: 'exp' + Date.now(),
+    desc,
+    amount,
+    category,
+    date,
+    notes,
+    createdAt: new Date().toISOString()
+  });
+
+  save();
+  closeExpenseModal();
+  renderBudget();
+  renderExpenses();
+  updateOverview();
+}
+
+function renderExpenses() {
+  const list = document.getElementById('expense-list');
+  if (state.expenses.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:32px;color:var(--textMuted)">No expenses logged yet. Click "+ Log Expense" to add one.</div>';
+    return;
+  }
+  // Sort newest first
+  const sorted = [...state.expenses].sort((a,b) => new Date(b.date) - new Date(a.date));
+  list.innerHTML = sorted.map((e, i) => {
+    const realIdx = state.expenses.indexOf(e);
+    return `<div class="expense-row">
+      <div class="exp-date">${formatDate(e.date)}</div>
+      <div class="exp-desc">${e.desc}${e.notes ? '<div style="font-size:11px;color:var(--textMuted);font-weight:400">'+e.notes+'</div>' : ''}</div>
+      <div class="exp-cat">${e.category}</div>
+      <div class="exp-amount">-$${e.amount.toFixed(2)}</div>
+      <button class="btn btn-danger btn-sm" onclick="deleteExpense(${realIdx})" style="padding:2px 6px;font-size:10px">X</button>
+    </div>`;
+  }).join('');
+}
+
+function deleteExpense(i) {
+  if (confirm('Delete this expense?')) {
+    state.expenses.splice(i, 1);
+    save(); renderBudget(); renderExpenses(); updateOverview();
+  }
+}
+
+// MONEY MODAL
+function openMoneyModal() {
+  document.getElementById('money-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('money-amount').value = '';
+  document.getElementById('money-source').value = '';
+  document.getElementById('money-modal').classList.add('show');
+}
+
+function closeMoneyModal() {
+  document.getElementById('money-modal').classList.remove('show');
+}
+
+function saveMoney() {
+  const amount = Number(document.getElementById('money-amount').value);
+  const source = document.getElementById('money-source').value.trim();
+  const date = document.getElementById('money-date').value;
+
+  if (!amount || amount <= 0) {
+    alert('Please enter an amount');
+    return;
+  }
+
+  state.income.push({
+    id: 'inc' + Date.now(),
+    amount,
+    source: source || 'Added funds',
+    date,
+    createdAt: new Date().toISOString()
+  });
+
+  save();
+  closeMoneyModal();
+  renderBudget();
+  renderIncome();
+  updateOverview();
+}
+
+function renderIncome() {
+  const list = document.getElementById('income-list');
+  if (state.income.length === 0) {
+    list.innerHTML = '<div style="text-align:center;padding:32px;color:var(--textMuted)">No money added yet. Click "+ Add Money" to increase your budget.</div>';
+    return;
+  }
+  const sorted = [...state.income].sort((a,b) => new Date(b.date) - new Date(a.date));
+  list.innerHTML = sorted.map((inc, i) => {
+    const realIdx = state.income.indexOf(inc);
+    return `<div class="expense-row">
+      <div class="exp-date">${formatDate(inc.date)}</div>
+      <div class="exp-desc" style="color:var(--success)">${inc.source}</div>
+      <div class="exp-amount income-amount">+$${inc.amount.toFixed(2)}</div>
+      <button class="btn btn-danger btn-sm" onclick="deleteIncome(${realIdx})" style="padding:2px 6px;font-size:10px">X</button>
+    </div>`;
+  }).join('');
+}
+
+function deleteIncome(i) {
+  if (confirm('Delete this entry?')) {
+    state.income.splice(i, 1);
+    save(); renderBudget(); renderIncome(); updateOverview();
+  }
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  const d = new Date(dateStr + 'T00:00:00');
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+function exportExpenses() {
+  if (state.expenses.length === 0 && state.income.length === 0) {
+    alert('No transactions to export');
+    return;
+  }
+  let csv = 'Date,Type,Description,Category,Amount,Notes\n';
+  state.income.forEach(i => {
+    csv += `${i.date},Income,"${i.source}",Budget,${i.amount.toFixed(2)},""\n`;
+  });
+  state.expenses.forEach(e => {
+    csv += `${e.date},Expense,"${e.desc}","${e.category}",-${e.amount.toFixed(2)},"${e.notes || ''}"\n`;
+  });
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'startly-budget-' + new Date().toISOString().split('T')[0] + '.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// APP STORE
 function renderAppStore() {
   const container = document.getElementById('appstore-container');
   const done = state.appstore.filter(a=>a.done).length;
@@ -785,7 +1253,7 @@ function toggleAppStore(id) {
   if (a) { a.done = !a.done; save(); renderAppStore(); updateOverview(); }
 }
 
-// ═══ OUTREACH ════════════════════════════════════════════════════════════════
+// OUTREACH
 function renderOutreach() {
   const body = document.getElementById('outreach-body');
   if (state.outreach.length === 0) {
@@ -838,7 +1306,7 @@ function deleteOutreach(i) {
   save(); renderOutreach(); updateOverview();
 }
 
-// ═══ NOTES ═══════════════════════════════════════════════════════════════════
+// NOTES
 function loadNotes() {
   document.getElementById('notes-area').value = state.notes || '';
 }
@@ -847,12 +1315,15 @@ function saveNotes() {
   save();
 }
 
-// ═══ INIT ════════════════════════════════════════════════════════════════════
+// INIT
 renderTasks();
 renderCalendar();
 renderBudget();
+renderExpenses();
+renderIncome();
 renderAppStore();
 renderOutreach();
+renderLaunchChecklist();
 loadNotes();
 updateOverview();
 </script>
